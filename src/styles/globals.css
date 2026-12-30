@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Design tokens — the single source of truth for the NORTHSTAR look.
+ * Colors are stored as raw HSL channels ("H S% L%") so Tailwind can apply
+ * opacity with hsl(var(--token) / <alpha>). Dark theme is the default.
+ */
+@layer base {
+  :root {
+    /* Background layers */
+    --base: 240 6% 4%; /* #0a0a0b near-black */
+    --surface: 240 5% 8%; /* lifted card surface */
+    --elevated: 240 5% 11%; /* popovers / overlays */
+
+    /* Text */
+    --foreground: 240 10% 96%; /* primary */
+    --muted: 240 5% 65%; /* secondary */
+    --subtle: 240 4% 46%; /* hints */
+
+    /* Lines & controls */
+    --border: 240 6% 18%;
+    --input: 240 6% 16%;
+    --ring: 250 90% 66%;
+
+    /* Accent — calm indigo/violet */
+    --accent: 250 90% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Semantic */
+    --success: 152 60% 45%;
+    --warning: 38 92% 55%;
+    --danger: 0 72% 58%;
+    --info: 210 90% 60%;
+
+    /* Per-module signature hues */
+    --m-planner: 250 90% 66%;
+    --m-academics: 210 90% 60%;
+    --m-goals: 280 70% 62%;
+    --m-finances: 152 60% 45%;
+    --m-wellness: 170 65% 45%;
+    --m-career: 220 70% 58%;
+    --m-journal: 25 80% 58%;
+
+    /* Radius & spacing tokens */
+    --radius-lg: 1rem;
+    --radius-md: 0.75rem;
+    --radius-sm: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Prevent iOS text auto-zoom and give a comfortable base */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-base text-foreground font-sans antialiased;
+    /* Respect the iPhone notch / home indicator */
+    min-height: 100dvh;
+  }
+
+  /* Tabular figures for metrics and money */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  /* Honor the user's reduced-motion preference everywhere */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Safe-area helpers for mobile (notch, home indicator) */
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pb-safe-nav {
+    /* bottom nav height + home-indicator inset */
+    padding-bottom: calc(env(safe-area-inset-bottom) + 4rem);
+  }
+}
