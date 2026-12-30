@@ -10,9 +10,13 @@ create extension if not exists pgcrypto;
 -- -----------------------------------------------------------------------------
 -- updated_at helper: set NEW.updated_at = now() on every update.
 -- -----------------------------------------------------------------------------
+-- search_path is pinned to '' (empty) so the function never resolves unqualified
+-- names against a caller-controlled schema — a standard Postgres hardening step
+-- that also satisfies Supabase's function_search_path_mutable linter.
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -69,11 +73,14 @@ create policy "profiles: delete own"
 -- SECURITY DEFINER lets this run with the privileges needed to insert the row;
 -- search_path is pinned to avoid a hijacked-search-path security issue.
 -- -----------------------------------------------------------------------------
+-- SECURITY DEFINER so it can insert the profile row regardless of the invoker.
+-- search_path is pinned to '' and every object is schema-qualified, so a
+-- malicious search_path cannot redirect these references (CVE-class hardening).
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   insert into public.profiles (id, display_name)

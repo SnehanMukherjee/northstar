@@ -52,11 +52,7 @@ export function CommandPalette({
         <DialogDescription className="sr-only">
           Search and jump to any part of NORTHSTAR.
         </DialogDescription>
-        <Command
-          label="Command palette"
-          className="flex flex-col"
-          loop
-        >
+        <Command label="Command palette" className="flex flex-col" loop>
           <div className="flex items-center gap-2 border-b border-border px-4">
             <Search className="size-4 text-muted" />
             <Command.Input
@@ -82,9 +78,7 @@ export function CommandPalette({
                     onSelect={() => c.run({ navigate, close })}
                     className="flex min-h-[40px] cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm text-foreground data-[selected=true]:bg-elevated"
                   >
-                    {c.icon ? (
-                      <c.icon className="size-4 text-muted" />
-                    ) : null}
+                    {c.icon ? <c.icon className="size-4 text-muted" /> : null}
                     {c.label}
                   </Command.Item>
                 ))}

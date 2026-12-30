@@ -31,7 +31,9 @@ export function PageScaffold({
             <p className="text-sm text-muted">{description}</p>
           ) : null}
         </div>
-        {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+        {actions ? (
+          <div className="flex items-center gap-2">{actions}</div>
+        ) : null}
       </div>
       <div className={cn(className)}>{children}</div>
     </div>

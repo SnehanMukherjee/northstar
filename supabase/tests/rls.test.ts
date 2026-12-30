@@ -65,7 +65,17 @@ describe.runIf(ready)('Row-Level Security', () => {
     if (userB) await admin.auth.admin.deleteUser(userB.id);
   });
 
-  it('a user can read their own profile', async () => {
+  it('both test clients are authenticated as the right users', async () => {
+    // Guard against a false pass: if a client were unauthenticated it would
+    // also "see nothing", making the isolation tests meaningless.
+    const a = await userA.client.auth.getUser();
+    const b = await userB.client.auth.getUser();
+    expect(a.data.user?.id).toBe(userA.id);
+    expect(b.data.user?.id).toBe(userB.id);
+    expect(userA.id).not.toBe(userB.id);
+  });
+
+  it('a user can read their own profile (positive control)', async () => {
     const { data, error } = await userA.client
       .from('profiles')
       .select('id')
@@ -73,6 +83,14 @@ describe.runIf(ready)('Row-Level Security', () => {
       .single();
     expect(error).toBeNull();
     expect(data?.id).toBe(userA.id);
+
+    // And user B can read B's own profile — proves B is a working, authed client.
+    const { data: bOwn } = await userB.client
+      .from('profiles')
+      .select('id')
+      .eq('id', userB.id)
+      .single();
+    expect(bOwn?.id).toBe(userB.id);
   });
 
   it('user B cannot SELECT user A rows', async () => {

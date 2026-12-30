@@ -10,11 +10,7 @@ import {
   CardDescription,
   Input,
 } from '@/components/ui';
-import {
-  signInWithPassword,
-  signUpWithPassword,
-  signInWithOAuth,
-} from './api';
+import { signInWithPassword, signUpWithPassword, signInWithOAuth } from './api';
 import { enabledOAuthProviders } from './providers';
 
 const credentialsSchema = z.object({
@@ -149,9 +145,7 @@ export default function AuthPage() {
                   {error}
                 </p>
               )}
-              {notice && (
-                <p className="text-sm text-success">{notice}</p>
-              )}
+              {notice && <p className="text-sm text-success">{notice}</p>}
 
               <Button type="submit" className="w-full" disabled={submitting}>
                 {submitting
@@ -163,7 +157,9 @@ export default function AuthPage() {
             </form>
 
             <p className="text-center text-sm text-muted">
-              {mode === 'signin' ? "Don't have an account?" : 'Already have one?'}{' '}
+              {mode === 'signin'
+                ? "Don't have an account?"
+                : 'Already have one?'}{' '}
               <button
                 type="button"
                 className="font-medium text-accent hover:underline"
