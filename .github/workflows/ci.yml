@@ -14,10 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
+          # No `cache: npm` and no `npm ci`: the repo intentionally ships without
+          # a committed package-lock.json (it was authored in an offline sandbox).
+          # The first install generates the lockfile. After you commit the
+          # generated package-lock.json, you can switch back to `cache: npm` +
+          # `npm ci` for faster, reproducible CI.
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Typecheck
         run: npm run typecheck
