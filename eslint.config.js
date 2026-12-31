@@ -30,5 +30,17 @@ export default tseslint.config(
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
     },
+  },
+  {
+    // UI primitives and providers intentionally co-export a component plus its
+    // variants / context hooks (a standard shadcn/ui + React pattern). The
+    // react-refresh hint doesn't apply to these, so silence it here only.
+    files: [
+      'src/components/ui/**/*.{ts,tsx}',
+      'src/app/AuthProvider.tsx',
+    ],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
   }
 );
