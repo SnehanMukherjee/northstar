@@ -441,6 +441,8 @@ function TransactionDialog({
   );
 }
 
+type AccountType = 'cash' | 'checking' | 'savings' | 'credit' | 'investment';
+
 function AccountDialog({
   open,
   onOpenChange,
@@ -450,12 +452,12 @@ function AccountDialog({
   onOpenChange: (o: boolean) => void;
   onSubmit: (v: {
     name: string;
-    type: string;
+    type: AccountType;
     opening_balance: number;
   }) => void;
 }) {
   const [name, setName] = useState('');
-  const [type, setType] = useState('checking');
+  const [type, setType] = useState<AccountType>('checking');
   const [balance, setBalance] = useState('');
 
   function submit(e: React.FormEvent) {
@@ -488,7 +490,10 @@ function AccountDialog({
           </Field>
           <div className="grid grid-cols-2 gap-2">
             <Field label="Type">
-              <Select value={type} onChange={(e) => setType(e.target.value)}>
+              <Select
+                value={type}
+                onChange={(e) => setType(e.target.value as AccountType)}
+              >
                 <option value="checking">Checking</option>
                 <option value="savings">Savings</option>
                 <option value="cash">Cash</option>
