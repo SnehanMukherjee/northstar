@@ -18,6 +18,7 @@ const CareerPage = lazy(() => import('@/features/career/CareerPage'));
 const JournalPage = lazy(() => import('@/features/journal/JournalPage'));
 const AnalyticsPage = lazy(() => import('@/features/analytics/AnalyticsPage'));
 const AiPage = lazy(() => import('@/features/ai/AiPage'));
+const SettingsPage = lazy(() => import('@/features/settings/SettingsPage'));
 const AuthPage = lazy(() => import('@/features/auth/AuthPage'));
 const NotFoundPage = lazy(() => import('@/features/NotFoundPage'));
 
@@ -49,6 +50,7 @@ export const router = createBrowserRouter([
       { path: 'journal', element: withSuspense(<JournalPage />) },
       { path: 'analytics', element: withSuspense(<AnalyticsPage />) },
       { path: 'ai', element: withSuspense(<AiPage />) },
+      { path: 'settings', element: withSuspense(<SettingsPage />) },
       { path: '*', element: withSuspense(<NotFoundPage />) },
     ],
   },

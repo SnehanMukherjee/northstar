@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { LogOut, User as UserIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, Settings } from 'lucide-react';
 import { useUser } from '@/app/AuthProvider';
 import { signOut } from '@/features/auth/api';
 
@@ -39,6 +40,15 @@ export function UserMenu() {
             <span className="truncate text-muted">{email}</span>
           </div>
           <DropdownMenu.Separator className="my-1 h-px bg-border" />
+          <DropdownMenu.Item asChild>
+            <Link
+              to="/settings"
+              className="flex cursor-pointer items-center gap-2 rounded-sm px-2 py-2 text-sm text-foreground outline-none data-[highlighted]:bg-surface"
+            >
+              <Settings className="size-4" />
+              Settings
+            </Link>
+          </DropdownMenu.Item>
           <DropdownMenu.Item
             disabled={busy}
             onSelect={(e) => {

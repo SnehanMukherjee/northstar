@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MODULES } from './modules';
 
@@ -33,6 +33,22 @@ export function Sidebar() {
           </NavLink>
         ))}
       </nav>
+      <div className="border-t border-border px-3 py-2">
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            cn(
+              'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-elevated text-foreground'
+                : 'text-muted hover:bg-elevated/60 hover:text-foreground'
+            )
+          }
+        >
+          <Settings className="size-4 shrink-0" />
+          <span>Settings</span>
+        </NavLink>
+      </div>
     </aside>
   );
 }

@@ -5,6 +5,7 @@ import { BottomNav } from './BottomNav';
 import { TopBar } from './TopBar';
 import { QuickAdd } from './QuickAdd';
 import { CommandPalette } from './CommandPalette';
+import { Onboarding } from '@/features/onboarding/Onboarding';
 import { useModKey } from '@/hooks/useKeyboardShortcut';
 
 /**
@@ -39,6 +40,7 @@ export function AppLayout() {
 
       <QuickAdd open={quickAddOpen} onOpenChange={setQuickAddOpen} />
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
+      <Onboarding />
     </div>
   );
 }

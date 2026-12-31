@@ -1,20 +1,21 @@
-import { PlusCircle } from 'lucide-react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CheckSquare, Target, Wallet, NotebookPen } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
-  EmptyState,
+  Input,
+  Button,
+  Field,
 } from '@/components/ui';
-import { quickAddRegistry } from './registries';
+import { useCreateTask } from '@/features/planner/hooks';
 
 /**
- * Global quick-add. During Phase 0 the registry is empty, so this shows an empty
- * state. As modules land (Phase 1+), each registers a creatable type and this
- * sheet lists them — no edits to the shell required.
- *
- * Mobile: bottom sheet. Desktop: also fine as a bottom sheet for a focused task;
- * can switch to side="right" later if preferred.
+ * Global quick-add. Fast path: capture a task inline from anywhere. Secondary
+ * shortcuts jump to the right module for richer item types. (Structured-first;
+ * the AI natural-language path can route through here later.)
  */
 export function QuickAdd({
   open,
@@ -23,7 +24,28 @@ export function QuickAdd({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const entries = quickAddRegistry;
+  const navigate = useNavigate();
+  const createTask = useCreateTask();
+  const [title, setTitle] = useState('');
+
+  function addTask(e: React.FormEvent) {
+    e.preventDefault();
+    if (!title.trim()) return;
+    createTask.mutate({ title: title.trim() });
+    setTitle('');
+    onOpenChange(false);
+  }
+
+  function go(path: string) {
+    onOpenChange(false);
+    navigate(path);
+  }
+
+  const shortcuts = [
+    { icon: Target, label: 'Goal', path: '/goals' },
+    { icon: Wallet, label: 'Transaction', path: '/finances' },
+    { icon: NotebookPen, label: 'Journal', path: '/journal' },
+  ];
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -32,28 +54,39 @@ export function QuickAdd({
           <SheetTitle>Quick add</SheetTitle>
         </SheetHeader>
 
-        {entries.length === 0 ? (
-          <EmptyState
-            icon={PlusCircle}
-            title="Nothing to add yet"
-            description="Creatable item types appear here as modules are built (tasks, events, transactions, and more)."
-          />
-        ) : (
-          <ul className="grid grid-cols-2 gap-2">
-            {entries.map((e) => (
-              <li key={e.id}>
-                <button
-                  type="button"
-                  className="flex min-h-[44px] w-full items-center gap-2 rounded-md border border-border bg-surface px-3 py-3 text-sm font-medium transition-colors hover:bg-elevated"
-                  // Phase 1 will lazy-load e.load() into a form.
-                >
-                  <e.icon className="size-4 text-muted" />
-                  {e.label}
-                </button>
-              </li>
+        <form onSubmit={addTask} className="space-y-3">
+          <Field label="New task">
+            <div className="flex gap-2">
+              <Input
+                autoFocus
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Add a task…"
+              />
+              <Button type="submit">
+                <CheckSquare className="size-4" /> Add
+              </Button>
+            </div>
+          </Field>
+        </form>
+
+        <div className="mt-4">
+          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-subtle">
+            Or create
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {shortcuts.map((s) => (
+              <button
+                key={s.label}
+                onClick={() => go(s.path)}
+                className="flex min-h-[44px] flex-col items-center gap-1 rounded-md border border-border bg-surface px-3 py-3 text-sm transition-colors hover:bg-elevated"
+              >
+                <s.icon className="size-4 text-muted" />
+                {s.label}
+              </button>
             ))}
-          </ul>
-        )}
+          </div>
+        </div>
       </SheetContent>
     </Sheet>
   );
