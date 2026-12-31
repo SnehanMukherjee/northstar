@@ -5,25 +5,30 @@ every area of your life: planning, academics, goals and habits, finances,
 wellness, career, journaling, analytics, and an AI assistant that understands your
 data.
 
-> **Status:** Phase 0 (Foundation & Global Shell) complete. The app shell, design
-> system, auth, database foundation, PWA, and CI are in place. Feature modules
-> arrive in later phases. See `../.kiro/specs/northstar/` for the full specs.
+> **Status:** Feature-complete v1. All 10 modules are built and interconnected,
+> with onboarding, demo data, settings (export + account deletion), and the
+> Northstar AI assistant. CI (typecheck + lint + tests + build) is green.
+> To take it live, follow **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
+>
+> **Modules:** Dashboard · Planner · Academics · Goals & Habits · Finances ·
+> Wellness · Career · Journal · Analytics · Northstar AI.
+> Full specs in `../.kiro/specs/northstar/`.
 
 ## Tech stack
 
-| Layer | Technology |
-|-------|-----------|
-| UI | React 18 + TypeScript |
-| Build / dev | Vite 6 |
-| Styling | Tailwind CSS v3 (design tokens as CSS variables) |
-| UI primitives | Radix UI + custom components, `cmdk` command palette |
-| Data / server state | TanStack Query |
-| Forms / validation | React Hook Form + Zod |
-| Routing | React Router v7 |
-| Backend | Supabase (Postgres + Auth + Edge Functions) |
-| AI | Google Gemini (via a server-side Edge Function) |
-| PWA | vite-plugin-pwa (installable on iPhone + desktop) |
-| Tests | Vitest + React Testing Library |
+| Layer               | Technology                                           |
+| ------------------- | ---------------------------------------------------- |
+| UI                  | React 18 + TypeScript                                |
+| Build / dev         | Vite 6                                               |
+| Styling             | Tailwind CSS v3 (design tokens as CSS variables)     |
+| UI primitives       | Radix UI + custom components, `cmdk` command palette |
+| Data / server state | TanStack Query                                       |
+| Forms / validation  | React Hook Form + Zod                                |
+| Routing             | React Router v7                                      |
+| Backend             | Supabase (Postgres + Auth + Edge Functions)          |
+| AI                  | Google Gemini (via a server-side Edge Function)      |
+| PWA                 | vite-plugin-pwa (installable on iPhone + desktop)    |
+| Tests               | Vitest + React Testing Library                       |
 
 ## Architecture in one paragraph
 
@@ -74,14 +79,15 @@ cp .env.example .env.local
 
 Fill in `.env.local`:
 
-| Variable | Where to find it | Safe in browser? |
-|----------|------------------|------------------|
-| `VITE_SUPABASE_URL` | Supabase dashboard → Project Settings → API | Yes |
+| Variable                 | Where to find it                            | Safe in browser?                             |
+| ------------------------ | ------------------------------------------- | -------------------------------------------- |
+| `VITE_SUPABASE_URL`      | Supabase dashboard → Project Settings → API | Yes                                          |
 | `VITE_SUPABASE_ANON_KEY` | Supabase dashboard → Project Settings → API | Yes (only works with a logged-in user + RLS) |
 
 > **Never** put the Supabase **service-role key** or the **Gemini API key** in
 > `.env.local` or any `VITE_` variable — they would be exposed in the browser
 > bundle. Those are set as Edge Function secrets in the Supabase dashboard:
+>
 > ```bash
 > supabase secrets set GEMINI_API_KEY=...
 > supabase secrets set GEMINI_MODEL=gemini-1.5-flash
@@ -121,17 +127,17 @@ app is written provider-agnostically — enabling Apple later is a one-line flip
 
 ## Development commands
 
-| Command | What it does |
-|---------|--------------|
-| `npm run dev` | Start the Vite dev server (hot reload) |
-| `npm run build` | Typecheck and build for production (`dist/`) |
-| `npm run preview` | Serve the production build locally |
-| `npm run typecheck` | Type-check without emitting |
-| `npm run lint` | Run ESLint (zero warnings allowed) |
-| `npm run format` | Format with Prettier |
-| `npm test` | Run unit tests (Vitest) |
-| `npm run test:watch` | Watch-mode unit tests |
-| `npm run db:types` | Regenerate Supabase types from the local DB |
+| Command              | What it does                                 |
+| -------------------- | -------------------------------------------- |
+| `npm run dev`        | Start the Vite dev server (hot reload)       |
+| `npm run build`      | Typecheck and build for production (`dist/`) |
+| `npm run preview`    | Serve the production build locally           |
+| `npm run typecheck`  | Type-check without emitting                  |
+| `npm run lint`       | Run ESLint (zero warnings allowed)           |
+| `npm run format`     | Format with Prettier                         |
+| `npm test`           | Run unit tests (Vitest)                      |
+| `npm run test:watch` | Watch-mode unit tests                        |
+| `npm run db:types`   | Regenerate Supabase types from the local DB  |
 
 ### Running the RLS security tests
 
