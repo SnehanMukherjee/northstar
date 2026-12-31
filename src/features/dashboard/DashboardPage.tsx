@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -36,6 +36,7 @@ import {
 import { friendlyDate, isOverdue } from '@/lib/dates';
 import { isToday, parseISO } from 'date-fns';
 import { cn } from '@/lib/utils';
+import { useBriefing, requestBriefing } from '@/features/ai/hooks';
 
 export default function DashboardPage() {
   const user = useUser();
@@ -137,6 +138,19 @@ function Stat({
 }
 
 function AiBriefing() {
+  const { data: briefing, refetch, isFetching } = useBriefing();
+  const [generating, setGenerating] = useState(false);
+
+  async function generate() {
+    setGenerating(true);
+    try {
+      await requestBriefing();
+      await refetch();
+    } finally {
+      setGenerating(false);
+    }
+  }
+
   return (
     <Card className="border-accent/20 bg-gradient-to-br from-accent/10 to-transparent">
       <CardContent className="flex items-start gap-3 py-4">
@@ -145,16 +159,35 @@ function AiBriefing() {
         </div>
         <div className="flex-1">
           <p className="text-sm font-medium">Northstar AI briefing</p>
-          <p className="mt-1 text-sm text-muted">
-            Your daily AI briefing will appear here once Northstar AI is
-            connected. It summarizes your day, flags what needs attention, and
-            suggests a plan.
-          </p>
-          <Button asChild variant="link" className="mt-1 h-auto p-0 text-sm">
-            <Link to="/ai">
-              Open Northstar AI <ArrowRight className="size-3.5" />
-            </Link>
-          </Button>
+          {briefing ? (
+            <p className="mt-1 whitespace-pre-wrap text-sm text-muted">
+              {briefing}
+            </p>
+          ) : (
+            <p className="mt-1 text-sm text-muted">
+              Get a personalized summary of your day, generated from your tasks,
+              habits, deadlines, and goals.
+            </p>
+          )}
+          <div className="mt-2 flex items-center gap-3">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={generate}
+              disabled={generating || isFetching}
+            >
+              {generating
+                ? 'Generating…'
+                : briefing
+                  ? 'Refresh briefing'
+                  : 'Generate briefing'}
+            </Button>
+            <Button asChild variant="link" className="h-auto p-0 text-sm">
+              <Link to="/ai">
+                Open Northstar AI <ArrowRight className="size-3.5" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>
