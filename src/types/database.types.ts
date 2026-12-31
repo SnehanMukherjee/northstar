@@ -638,6 +638,7 @@ export interface Database {
           priority: string | null;
           course_id: string | null;
         };
+        Relationships: [];
       };
       habit_stats: {
         Row: {
@@ -649,6 +650,7 @@ export interface Database {
           current_streak: number;
           last_30_count: number;
         };
+        Relationships: [];
       };
       dashboard_today: {
         Row: {
@@ -660,6 +662,7 @@ export interface Database {
           habits_done_today: number;
           goals_active: number;
         };
+        Relationships: [];
       };
       monthly_spending: {
         Row: {
@@ -669,6 +672,7 @@ export interface Database {
           spent: number | null;
           earned: number | null;
         };
+        Relationships: [];
       };
       course_grades: {
         Row: {
@@ -678,6 +682,7 @@ export interface Database {
           credits: number | null;
           grade_pct: number | null;
         };
+        Relationships: [];
       };
     };
     Functions: {
